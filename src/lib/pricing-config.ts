@@ -60,38 +60,38 @@ export function getCabTypeLabel(cabType: CabType): string {
 export const pricingConfig: PricingConfig = {
   car: {
     "5_seater": {
-      baseFare: 101,
+      baseFare: 150,
       perKmRate: 18,
       minimumFare: 0,
       label: "Car Service",
     },
     "7_seater": {
-      baseFare: 151,
+      baseFare: 201,
       perKmRate: 25,
       minimumFare: 0,
       label: "Car Service",
     },
     "11_seater": {
-      baseFare: 201,
+      baseFare: 251,
       perKmRate: 32,
       minimumFare: 0,
       label: "Car Service",
     },
   },
   auto: {
-    baseFare: 80,
+    baseFare: 180,
     perKmRate: 15,
     minimumFare: 0,
     label: "Auto Service",
   },
-  careCompanionFee: 400,
-  careCompanionTravelCharge: 80,
-  airportSurcharge: 100,
+  careCompanionFee: 500,
+  careCompanionTravelCharge: 130,
+  airportSurcharge: 250,
   airportSurchargeRules: {
     applyWhenOriginIsAirport: true,
     applyWhenDestinationIsAirport: true,
   },
-  railwaySurcharge: 50,
+  railwaySurcharge: 200,
   railwaySurchargeRules: {
     applyWhenOriginIsRailway: true,
     applyWhenDestinationIsRailway: true,
@@ -105,38 +105,38 @@ export const pricingConfig: PricingConfig = {
 export const pricingRangeConfig: PricingConfig = {
   car: {
     "5_seater": {
-      baseFare: 131,
+      baseFare: 201,
       perKmRate: 22,
       minimumFare: 0,
       label: "Car Service",
     },
     "7_seater": {
-      baseFare: 181,
+      baseFare: 251,
       perKmRate: 27,
       minimumFare: 0,
       label: "Car Service",
     },
     "11_seater": {
-      baseFare: 211,
+      baseFare: 310,
       perKmRate: 33,
       minimumFare: 0,
       label: "Car Service",
     },
   },
   auto: {
-    baseFare: 170,
+    baseFare: 210,
     perKmRate: 17,
     minimumFare: 0,
     label: "Auto Service",
   },
-  careCompanionFee: 480,
-  careCompanionTravelCharge: 130,
-  airportSurcharge: 110,
+  careCompanionFee: 550,
+  careCompanionTravelCharge: 200,
+  airportSurcharge: 310,
   airportSurchargeRules: {
     applyWhenOriginIsAirport: true,
     applyWhenDestinationIsAirport: true,
   },
-  railwaySurcharge: 60,
+  railwaySurcharge: 260,
   railwaySurchargeRules: {
     applyWhenOriginIsRailway: true,
     applyWhenDestinationIsRailway: true,
