@@ -1,10 +1,11 @@
 export type VehicleType = "car" | "auto";
+export type SeriveType = "careCompanionOnly" | "careCompanionWithCab";
 
-export type CabType = "5_seater" | "7_seater" | "11_seater";
+export type CabType = "4_seater" | "7_seater" | "11_seater";
 
-export const CAB_TYPES: CabType[] = ["5_seater", "7_seater", "11_seater"];
+export const CAB_TYPES: CabType[] = ["4_seater", "7_seater", "11_seater"];
 
-export const DEFAULT_CAB_TYPE: CabType = "5_seater";
+export const DEFAULT_CAB_TYPE: CabType = "4_seater";
 
 export type VehiclePricingConfig = {
   baseFare: number;
@@ -27,18 +28,21 @@ export type PricingConfig = {
   car: Record<CabType, VehiclePricingConfig>;
   auto: VehiclePricingConfig;
   careCompanionFee: number;
-  careCompanionTravelCharge: number;
+  careCompanionBaseTravelCharge: number;
   airportSurcharge: number;
   airportSurchargeRules: AirportSurchargeRules;
   railwaySurcharge: number;
   railwaySurchargeRules: RailwaySurchargeRules;
+  careCompanionTravelChargePerKmInDayTime: number;
+  careCompanionTravelChargePerKmInNightTime: number;
+  care2homePlatformFee:number;
 };
 
 /** First-time user flat discount (₹) — matches DiscountPopup offer */
 export const firstTimeUserDiscountAmount = 100;
 
 const cabTypeLabels: Record<CabType, string> = {
-  "5_seater": "5 Seater",
+  "4_seater": "4 Seater",
   "7_seater": "7 Seater",
   "11_seater": "11 Seater",
 };
@@ -59,7 +63,7 @@ export function getCabTypeLabel(cabType: CabType): string {
  */
 export const pricingConfig: PricingConfig = {
   car: {
-    "5_seater": {
+    "4_seater": {
       baseFare: 150,
       perKmRate: 18,
       minimumFare: 0,
@@ -85,7 +89,9 @@ export const pricingConfig: PricingConfig = {
     label: "Auto Service",
   },
   careCompanionFee: 500,
-  careCompanionTravelCharge: 130,
+  careCompanionBaseTravelCharge: 130,
+  careCompanionTravelChargePerKmInDayTime: 5,
+  careCompanionTravelChargePerKmInNightTime: 10,
   airportSurcharge: 250,
   airportSurchargeRules: {
     applyWhenOriginIsAirport: true,
@@ -96,6 +102,7 @@ export const pricingConfig: PricingConfig = {
     applyWhenOriginIsRailway: true,
     applyWhenDestinationIsRailway: true,
   },
+  care2homePlatformFee:100
 };
 
 /**
@@ -104,7 +111,7 @@ export const pricingConfig: PricingConfig = {
  */
 export const pricingRangeConfig: PricingConfig = {
   car: {
-    "5_seater": {
+    "4_seater": {
       baseFare: 201,
       perKmRate: 22,
       minimumFare: 0,
@@ -130,7 +137,9 @@ export const pricingRangeConfig: PricingConfig = {
     label: "Auto Service",
   },
   careCompanionFee: 550,
-  careCompanionTravelCharge: 200,
+  careCompanionBaseTravelCharge: 170,
+  careCompanionTravelChargePerKmInDayTime: 5,
+  careCompanionTravelChargePerKmInNightTime: 10,
   airportSurcharge: 310,
   airportSurchargeRules: {
     applyWhenOriginIsAirport: true,
@@ -141,4 +150,5 @@ export const pricingRangeConfig: PricingConfig = {
     applyWhenOriginIsRailway: true,
     applyWhenDestinationIsRailway: true,
   },
+  care2homePlatformFee:100
 };

@@ -10,6 +10,8 @@ import {
   Sparkles,
   Tag,
   User,
+  Moon,
+  ReceiptIndianRupeeIcon
 } from "lucide-react";
 import {
   CARE_COMPANION_INCLUDED_SERVICES,
@@ -227,6 +229,7 @@ export function JourneyPriceBreakdown({
 
   const entranceKey = `${pricing.distanceKm}-${pricing.vehicleType}-${pricing.cabType ?? "auto"}-${pricing.totalPrice}`;
 
+  
   useEffect(() => {
     setDiscountApplied(initialDiscountApplied);
   }, [
@@ -337,7 +340,7 @@ export function JourneyPriceBreakdown({
             </div>
             <p className="font-semibold text-gray-900 shrink-0">
               {formatIndianCurrencyRange(
-                pricing.transportationFeeRange.min,
+                0,
                 pricing.transportationFeeRange.max,
               )}
             </p>
@@ -360,7 +363,7 @@ export function JourneyPriceBreakdown({
             </div>
             <p className="font-semibold text-gray-900 shrink-0">
               {formatIndianCurrencyRange(
-                pricing.careCompanionFeeRange.min,
+                0,
                 pricing.careCompanionFeeRange.max,
               )}
             </p>
@@ -379,14 +382,38 @@ export function JourneyPriceBreakdown({
                   Care Companion Travel Charge
                 </p>
                 <p className="text-sm text-gray-600 mt-0.5">
-                  Companion commute to pickup / from drop
+                  Companion commute to pickup / from drop location
                 </p>
               </div>
             </div>
             <p className="font-semibold text-gray-900 shrink-0">
               {formatIndianCurrencyRange(
-                pricing.careCompanionTravelChargeRange.min,
+                0,
                 pricing.careCompanionTravelChargeRange.max,
+              )}
+            </p>
+          </div>
+          <div
+            className="flex items-start justify-between gap-4 animate-fade-in-up"
+            style={{ animationDelay: "240ms" }}
+          >
+            <div className="flex items-start gap-3 min-w-0">
+              <div className="w-9 h-9 rounded-lg bg-amber-100 flex items-center justify-center shrink-0 transition-transform duration-300 hover:scale-110">
+                <ReceiptIndianRupeeIcon className="w-5 h-5 text-amber-600" />
+              </div>
+              <div>
+                <p className="font-semibold text-gray-900">
+                  Platform Fee
+                </p>
+                <p className="text-sm text-gray-600 mt-0.5">
+                Platform/service infrastructure
+                </p>
+              </div>
+            </div>
+            <p className="font-semibold text-gray-900 shrink-0">
+              {formatIndianCurrencyRange(
+                0,
+                pricing.care2homePlatformFee,
               )}
             </p>
           </div>
@@ -406,7 +433,7 @@ export function JourneyPriceBreakdown({
               }`}
             >
               {formatIndianCurrencyRange(
-                pricing.totalPriceRange.min,
+                0,
                 pricing.totalPriceRange.max,
               )}
             </p>
@@ -456,7 +483,7 @@ export function JourneyPriceBreakdown({
               className="text-3xl md:text-4xl font-bold text-green-700 animate-price-pop"
             >
               {formatIndianCurrencyRange(
-                displayTotalRange.min,
+                0,
                 displayTotalRange.max,
               )}
             </p>
@@ -478,9 +505,13 @@ export function JourneyPriceBreakdown({
             <p className="text-xs font-medium text-blue-900">
               No payment is required now.
             </p>
+            <p className="text-xs font-medium text-gray-900">
+               <p className="mb-2"><Moon className="w-4 h-4 text-amber-600 inline" /> Night Service Fee - 20% of the total fare</p>
+              <p> An additional night service fee of 20% of the total service fare applies if your pickup or drop-off time falls between 12:00 AM and 7:00 AM.
+                The applicable night fee will be added to your final service amount and confirmed by our team before payment.</p>
+            </p>
           </div>
         </div>
-
         <div
           className="space-y-3 animate-fade-in-up"
           style={{ animationDelay: "360ms" }}
@@ -540,7 +571,7 @@ export function JourneyPriceBreakdown({
         >
           {discountApplied ? "Book Now & Save — " : "Book Now — "}
           {formatIndianCurrencyRange(
-            displayTotalRange.min,
+            0,
             displayTotalRange.max,
           )}
         </Link>

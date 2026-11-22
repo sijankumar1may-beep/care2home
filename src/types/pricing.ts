@@ -43,6 +43,7 @@ export type JourneyPricingResult = {
   totalPriceRange: PriceRange;
   discountAmount: number;
   discountedTotalPriceRange: PriceRange;
+  care2homePlatformFee:number;
 };
 
 export type BookingStatus = "pending" | "confirmed" | "completed" | "cancelled";

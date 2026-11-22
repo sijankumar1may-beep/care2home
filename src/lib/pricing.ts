@@ -48,6 +48,9 @@ export function formatIndianCurrencyRange(min: number, max: number): string {
   if (roundedMin === roundedMax) {
     return formatIndianCurrency(roundedMin);
   }
+  if (roundedMin === 0) {
+    return formatIndianCurrency(roundedMax);
+  }
 
   return `${formatIndianCurrency(roundedMin)} – ${formatIndianCurrency(roundedMax)}`;
 }
@@ -148,6 +151,7 @@ function calculatePricingWithConfig(
     );
 
   const distanceCharge = distanceKm * vehicleConfig.perKmRate;
+  
 
   const airportSurcharge = shouldApplyAirportSurcharge(
     originLocationType,
@@ -182,12 +186,15 @@ function calculatePricingWithConfig(
       : sanitizeAmount(rawTransportationTotal);
 
   const careCompanionFee = sanitizeAmount(config.careCompanionFee);
-  const careCompanionTravelCharge = sanitizeAmount(
-    config.careCompanionTravelCharge,
-  );
+
+  const careCompanionTotalTravelChargeInDayTime=distanceKm * config.careCompanionTravelChargePerKmInDayTime;
+  const careCompanionTotalTravelCharge=careCompanionTotalTravelChargeInDayTime+config.careCompanionBaseTravelCharge;
+
+  const careCompanionTotalSanitizedTravelCharge = sanitizeAmount(careCompanionTotalTravelCharge);
+  const care2homePlatformFeeFinal=sanitizeAmount(config.care2homePlatformFee);
   const sanitizedRailwaySurcharge = sanitizeAmount(railwaySurcharge);
   const totalPrice =
-    transportationTotal + careCompanionFee + careCompanionTravelCharge;
+    transportationTotal + careCompanionFee + careCompanionTotalSanitizedTravelCharge+care2homePlatformFeeFinal;
 
   return {
     distanceKm,
@@ -206,13 +213,14 @@ function calculatePricingWithConfig(
     },
     careCompanion: {
       fee: careCompanionFee,
-      travelCharge: careCompanionTravelCharge,
+      travelCharge: careCompanionTotalSanitizedTravelCharge,
     },
     transportationFee: transportationTotal,
     careCompanionFee,
-    careCompanionTravelCharge,
+    careCompanionTravelCharge: careCompanionTotalSanitizedTravelCharge,
     railwaySurcharge: sanitizedRailwaySurcharge,
     totalPrice,
+    care2homePlatformFee:care2homePlatformFeeFinal
   };
 }
 
@@ -255,6 +263,7 @@ export function calculateJourneyPricing(
       min: basePricing.totalPrice,
       max: maxPricing.totalPrice,
     }),
+    care2homePlatformFee:maxPricing.care2homePlatformFee
   };
 }
 

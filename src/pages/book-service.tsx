@@ -589,7 +589,7 @@ export default function BookService() {
               />
               {Number(formData.luggageCount) >= 4 &&
                 pricing?.vehicleType === "car" &&
-                pricing?.cabType === "5_seater" && (
+                pricing?.cabType === "4_seater" && (
                   <div className="mt-3 rounded-lg border border-amber-200 bg-amber-50 p-4 animate-scale-in">
                     <p className="text-sm text-amber-900">
                       <strong>Suggestion:</strong> With {formData.luggageCount}{" "}

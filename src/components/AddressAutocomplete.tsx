@@ -21,6 +21,7 @@ export function AddressAutocomplete({
   addressPlaceholder,
   headerAction,
 }: AddressAutocompleteProps) {
+
   const [isOpen, setIsOpen] = useState(false);
   const [highlightedIndex, setHighlightedIndex] = useState(0);
   const [suggestions, setSuggestions] = useState<AddressSuggestion[]>([]);
@@ -85,6 +86,7 @@ export function AddressAutocomplete({
   }, [address, isOpen]);
 
   const selectSuggestion = (item: AddressSuggestion) => {
+   
     skipFetchRef.current = true;
     onAddressChange(item.address);
     onAddressSelect?.(item);

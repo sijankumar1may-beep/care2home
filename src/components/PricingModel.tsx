@@ -26,7 +26,7 @@ import {
 import { calculateJourneyPricing, formatIndianCurrency } from "@/lib/pricing";
 import { saveJourneyPricingHandoff } from "@/lib/booking";
 import type { JourneyPricingResult } from "@/types/pricing";
-
+import { useEffect } from "react";
 const features = [
   "Verified Care Companion",
   "Live Journey Tracking",
@@ -64,7 +64,7 @@ const cabTypeOptions: {
   type,
   label: getCabTypeLabel(type),
   description:
-    type === "5_seater"
+    type === "4_seater"
       ? "Standard sedan for small groups and upto 2 luggage"
       : type === "7_seater"
         ? "SUV / MPV for families and upto 4 luggage"
@@ -85,6 +85,9 @@ export default function PricingModel() {
   const [isLoadingOrigin, setIsLoadingOrigin] = useState(false);
   const [distanceError, setDistanceError] = useState("");
 
+  useEffect(() => {
+   
+  }, [originPlaceTypes, destinationPlaceTypes]);
   const buildRouteKey = (origin: string, destination: string) =>
     `${origin.trim()}→${destination.trim()}`;
 
@@ -359,7 +362,7 @@ export default function PricingModel() {
                   addressPlaceholder="e.g. Sector 62, Noida, Uttar Pradesh"
                 />
               </div>
-
+              
               <div>
                 <label className="block text-sm font-semibold text-gray-800 mb-3">
                   Vehicle Type
@@ -374,9 +377,12 @@ export default function PricingModel() {
                         key={option.type}
                         type="button"
                         onClick={() => {
+
                           setVehicleType(option.type);
                           const nextCabType =
                             option.type === "car" ? DEFAULT_CAB_TYPE : cabType;
+
+
                           if (option.type === "car") {
                             setCabType(DEFAULT_CAB_TYPE);
                           }
@@ -426,6 +432,7 @@ export default function PricingModel() {
                         <button
                           key={option.type}
                           type="button"
+
                           onClick={() => {
                             setCabType(option.type);
                             if (distanceKm !== null) {
