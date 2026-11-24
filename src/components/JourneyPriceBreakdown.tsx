@@ -505,11 +505,11 @@ export function JourneyPriceBreakdown({
             <p className="text-xs font-medium text-blue-900">
               No payment is required now.
             </p>
-            <p className="text-xs font-medium text-gray-900">
+            <div className="text-xs font-medium text-gray-900">
                <p className="mb-2"><Moon className="w-4 h-4 text-amber-600 inline" /> Night Service Fee - 20% of the total fare</p>
               <p> An additional night service fee of 20% of the total service fare applies if your pickup or drop-off time falls between 12:00 AM and 7:00 AM.
                 The applicable night fee will be added to your final service amount and confirmed by our team before payment.</p>
-            </p>
+            </div>
           </div>
         </div>
         <div

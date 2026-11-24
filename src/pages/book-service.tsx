@@ -115,7 +115,7 @@ export default function BookService() {
   useEffect(() => {
     const handoff = loadJourneyPricingHandoff();
     if (!handoff) return;
-
+console.log(handoff)
     setFormData((prev) => ({
       ...prev,
       address: `Pickup: ${handoff.origin}\nDestination: ${handoff.destination}`,

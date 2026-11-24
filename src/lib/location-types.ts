@@ -26,6 +26,11 @@ const RAILWAY_KEYWORDS = [
   "train station",
   "metro station",
   "junction",
+  "terminal",
+  "sarai",
+  "rohilla",
+  "cantt",
+  
 ];
 
 function normalizeText(value: string): string {

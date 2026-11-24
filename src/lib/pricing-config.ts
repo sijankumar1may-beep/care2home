@@ -112,27 +112,27 @@ export const pricingConfig: PricingConfig = {
 export const pricingRangeConfig: PricingConfig = {
   car: {
     "4_seater": {
-      baseFare: 201,
-      perKmRate: 22,
+      baseFare: 301,
+      perKmRate: 28,
       minimumFare: 0,
       label: "Car Service",
     },
     "7_seater": {
-      baseFare: 251,
-      perKmRate: 27,
+      baseFare: 401,
+      perKmRate: 42,
       minimumFare: 0,
       label: "Car Service",
     },
     "11_seater": {
-      baseFare: 310,
-      perKmRate: 33,
+      baseFare: 460,
+      perKmRate: 52,
       minimumFare: 0,
       label: "Car Service",
     },
   },
   auto: {
     baseFare: 210,
-    perKmRate: 17,
+    perKmRate: 30,
     minimumFare: 0,
     label: "Auto Service",
   },
@@ -140,15 +140,15 @@ export const pricingRangeConfig: PricingConfig = {
   careCompanionBaseTravelCharge: 170,
   careCompanionTravelChargePerKmInDayTime: 5,
   careCompanionTravelChargePerKmInNightTime: 10,
-  airportSurcharge: 310,
+  airportSurcharge: 440,
   airportSurchargeRules: {
     applyWhenOriginIsAirport: true,
     applyWhenDestinationIsAirport: true,
   },
-  railwaySurcharge: 260,
+  railwaySurcharge: 300,
   railwaySurchargeRules: {
     applyWhenOriginIsRailway: true,
     applyWhenDestinationIsRailway: true,
   },
-  care2homePlatformFee:100
+  care2homePlatformFee:110
 };
