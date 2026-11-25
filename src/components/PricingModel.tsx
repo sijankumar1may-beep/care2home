@@ -12,6 +12,11 @@ import {
   Navigation,
   Sparkles,
   Shield,
+  Users,
+  CarTaxiFront,
+  IndianRupee,
+  CircleCheck,
+  Star
 } from "lucide-react";
 import { AddressAutocomplete } from "@/components/AddressAutocomplete";
 import { JourneyPriceBreakdown } from "@/components/JourneyPriceBreakdown";
@@ -22,6 +27,7 @@ import {
   getCabTypeLabel,
   type CabType,
   type VehicleType,
+  type Care2homeServiceType
 } from "@/lib/pricing-config";
 import { calculateJourneyPricing, formatIndianCurrency } from "@/lib/pricing";
 import { saveJourneyPricingHandoff } from "@/lib/booking";
@@ -42,19 +48,49 @@ const vehicleOptions: {
   description: string;
   icon: typeof Car;
 }[] = [
-  {
-    type: "car",
-    label: "Car",
-    description: "Comfortable car for longer journeys",
-    icon: Car,
-  },
-  {
-    type: "auto",
-    label: "Auto",
-    description: "Auto-rickshaw for shorter city trips",
-    icon: CarFront,
-  },
-];
+    {
+      type: "car",
+      label: "Car",
+      description: "Comfortable car for longer journeys",
+      icon: Car,
+    },
+    {
+      type: "auto",
+      label: "Auto",
+      description: "Auto-rickshaw for shorter city trips",
+      icon: CarFront,
+    },
+  ];
+
+const care2homeServiceOptions: {
+  type: Care2homeServiceType;
+  label: string;
+  description: string;
+  icon: typeof Car;
+  badge: { label: string, icon: typeof Car, style: string }
+}[] = [
+    {
+      type: "care2homeCompanion",
+      label: "Care2Home Companion Only",
+      description: "Personal assistance and luggage handling. You arrange the cab separately.",
+      icon: Users,
+      badge: { label: "Economical", icon: IndianRupee, style: "bg-green-50 text-green-700" },
+    },
+    {
+      type: "care2homeCompanionWithAppBasedCar",
+      label: "Companion with App-Based Cab",
+      description: "Your companion travels with you in an Ola, Uber or Rapido cab.",
+      icon: CarTaxiFront,
+      badge: { label: "Standard", icon: CircleCheck, style: "bg-blue-50 text-blue-700" }
+    },
+    {
+      type: "care2homeCompanionWithCare2homecar",
+      label: "Companion with Care2Home Car",
+      description: "Care2Home arranges a dedicated car with care companion for a comfortable journey.",
+      icon: CarFront,
+      badge: { label: "Premium", icon: Star, style: "bg-amber-50 text-amber-700" },
+    }
+  ];
 
 const cabTypeOptions: {
   type: CabType;
@@ -77,6 +113,8 @@ export default function PricingModel() {
   const [originPlaceTypes, setOriginPlaceTypes] = useState<string[]>([]);
   const [destinationPlaceTypes, setDestinationPlaceTypes] = useState<string[]>([]);
   const [vehicleType, setVehicleType] = useState<VehicleType>("car");
+  const [care2homeSelectedServiceType, setCare2homeSelectedServiceType] = useState<Care2homeServiceType>("care2homeCompanion");
+  const [isCare2homeSelectedServiceTypeNeedCab, setIsCare2homeSelectedServiceTypeNeedCab] = useState<boolean>(false);
   const [cabType, setCabType] = useState<CabType>(DEFAULT_CAB_TYPE);
   const [distanceKm, setDistanceKm] = useState<number | null>(null);
   const [pricedRouteKey, setPricedRouteKey] = useState("");
@@ -86,7 +124,7 @@ export default function PricingModel() {
   const [distanceError, setDistanceError] = useState("");
 
   useEffect(() => {
-   
+
   }, [originPlaceTypes, destinationPlaceTypes]);
   const buildRouteKey = (origin: string, destination: string) =>
     `${origin.trim()}→${destination.trim()}`;
@@ -95,6 +133,7 @@ export default function PricingModel() {
     km: number,
     nextVehicleType: VehicleType = vehicleType,
     nextCabType: CabType = cabType,
+    care2homeServiceType: Care2homeServiceType = care2homeSelectedServiceType
   ) => {
     const result = calculateJourneyPricing({
       distanceKm: km,
@@ -104,6 +143,7 @@ export default function PricingModel() {
       destinationAddress: destinationAddress.trim(),
       originPlaceTypes,
       destinationPlaceTypes,
+      care2homeServiceType
     });
 
     if (!result) {
@@ -362,15 +402,16 @@ export default function PricingModel() {
                   addressPlaceholder="e.g. Sector 62, Noida, Uttar Pradesh"
                 />
               </div>
-              
+
               <div>
                 <label className="block text-sm font-semibold text-gray-800 mb-3">
-                  Vehicle Type
+                  Select Care2Home Service Type
                 </label>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {vehicleOptions.map((option) => {
+                  {care2homeServiceOptions.map((option) => {
                     const Icon = option.icon;
-                    const isSelected = vehicleType === option.type;
+                    const isSelected = care2homeSelectedServiceType === option.type;
+                    const BadgeIcon=option.badge.icon
 
                     return (
                       <button
@@ -378,33 +419,33 @@ export default function PricingModel() {
                         type="button"
                         onClick={() => {
 
-                          setVehicleType(option.type);
-                          const nextCabType =
-                            option.type === "car" ? DEFAULT_CAB_TYPE : cabType;
-
-
-                          if (option.type === "car") {
-                            setCabType(DEFAULT_CAB_TYPE);
+                          setCare2homeSelectedServiceType(option.type);
+                          if (option.type === "care2homeCompanionWithCare2homecar" || option.type === "care2homeCompanionWithAppBasedCar") {
+                            setIsCare2homeSelectedServiceTypeNeedCab(true)
+                          } else {
+                            setIsCare2homeSelectedServiceTypeNeedCab(false)
                           }
+
                           if (distanceKm !== null) {
-                            priceFromDistance(distanceKm, option.type, nextCabType);
+                            priceFromDistance(distanceKm, undefined, undefined, option.type);
                           } else {
                             setPricing(null);
                           }
                         }}
-                        className={`rounded-xl border-2 p-4 text-left transition-all ${
-                          isSelected
+                        className={`rounded-xl border-2 p-4 text-left transition-all ${isSelected
                             ? "border-blue-600 bg-blue-50 shadow-md ring-2 ring-blue-100"
                             : "border-gray-200 bg-white hover:border-blue-300 hover:shadow-sm"
-                        }`}
+                          }`}
                       >
-                        <div className="flex items-start gap-3">
+                        <div className="">
                           <div
-                            className={`w-10 h-10 rounded-lg flex items-center justify-center shrink-0 ${
-                              isSelected ? "bg-blue-600 text-white" : "bg-gray-100 text-gray-600"
-                            }`}
+                            className={`flex items-center justify-between mb-2`}
                           >
-                            <Icon className="w-5 h-5" />
+                            <div  className={`w-10 h-10 rounded-lg flex items-center justify-center ${isSelected ? "bg-blue-600 text-white" : "bg-gray-100 text-gray-600"
+                              }`}><Icon className="w-5 h-5" /></div>
+                            <div className={`h-10 rounded-lg flex items-center justify-center  ${isSelected ? option.badge.style : "bg-gray-100 text-gray-600"
+                              }`}><BadgeIcon className="w-5 h-5 mr-1" /><span>{option.badge.label}</span></div>
+
                           </div>
                           <div>
                             <p className="font-bold text-gray-900">{option.label}</p>
@@ -419,7 +460,61 @@ export default function PricingModel() {
                 </div>
               </div>
 
-              {vehicleType === "car" && (
+              <div>
+                {isCare2homeSelectedServiceTypeNeedCab && <><label className="block text-sm font-semibold text-gray-800 mb-3">
+                  Vehicle Type
+                </label>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    {vehicleOptions.map((option) => {
+                      const Icon = option.icon;
+                      const isSelected = vehicleType === option.type;
+
+                      return (
+                        <button
+                          key={option.type}
+                          type="button"
+                          onClick={() => {
+
+                            setVehicleType(option.type);
+                            const nextCabType =
+                              option.type === "car" ? DEFAULT_CAB_TYPE : cabType;
+
+
+                            if (option.type === "car") {
+                              setCabType(DEFAULT_CAB_TYPE);
+                            }
+                            if (distanceKm !== null) {
+                              priceFromDistance(distanceKm, option.type, nextCabType);
+                            } else {
+                              setPricing(null);
+                            }
+                          }}
+                          className={`rounded-xl border-2 p-4 text-left transition-all ${isSelected
+                              ? "border-blue-600 bg-blue-50 shadow-md ring-2 ring-blue-100"
+                              : "border-gray-200 bg-white hover:border-blue-300 hover:shadow-sm"
+                            }`}
+                        >
+                          <div className="flex items-start gap-3">
+                            <div
+                              className={`w-10 h-10 rounded-lg flex items-center justify-center shrink-0 ${isSelected ? "bg-blue-600 text-white" : "bg-gray-100 text-gray-600"
+                                }`}
+                            >
+                              <Icon className="w-5 h-5" />
+                            </div>
+                            <div>
+                              <p className="font-bold text-gray-900">{option.label}</p>
+                              <p className="text-sm text-gray-600 mt-0.5">
+                                {option.description}
+                              </p>
+                            </div>
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div></>}
+              </div>
+
+              {vehicleType === "car" && isCare2homeSelectedServiceTypeNeedCab && (
                 <div>
                   <label className="block text-sm font-semibold text-gray-800 mb-3">
                     Cab Type
@@ -441,11 +536,10 @@ export default function PricingModel() {
                               setPricing(null);
                             }
                           }}
-                          className={`rounded-xl border-2 p-4 text-left transition-all ${
-                            isSelected
+                          className={`rounded-xl border-2 p-4 text-left transition-all ${isSelected
                               ? "border-blue-600 bg-blue-50 shadow-md ring-2 ring-blue-100"
                               : "border-gray-200 bg-white hover:border-blue-300 hover:shadow-sm"
-                          }`}
+                            }`}
                         >
                           <p className="font-bold text-gray-900">{option.label}</p>
                           <p className="text-sm text-gray-600 mt-0.5">
@@ -498,6 +592,7 @@ export default function PricingModel() {
                       discountAmount: effectivePricing.discountAmount,
                       origin: originAddress.trim(),
                       destination: destinationAddress.trim(),
+                      care2homeServiceType: effectivePricing.care2homeServiceType
                     });
                   }}
                 />

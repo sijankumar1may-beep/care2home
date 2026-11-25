@@ -8,6 +8,7 @@ import {
   type PricingConfig,
   type VehiclePricingConfig,
   type VehicleType,
+  type Care2homeServiceType
 } from "@/lib/pricing-config";
 import type { PriceRange } from "@/types/pricing";
 import {
@@ -97,6 +98,7 @@ type CalculateJourneyPricingInput = {
   destinationPlaceTypes?: string[];
   originLocationType?: LocationCategory;
   destinationLocationType?: LocationCategory;
+  care2homeServiceType:Care2homeServiceType
 };
 
 function resolveVehicleConfig(
@@ -125,7 +127,7 @@ function calculatePricingWithConfig(
   | "discountAmount"
   | "discountedTotalPriceRange"
 > | null {
-  const { distanceKm, vehicleType } = input;
+  const { distanceKm, vehicleType,care2homeServiceType } = input;
 
   if (!Number.isFinite(distanceKm) || distanceKm <= 0) {
     return null;
@@ -180,10 +182,18 @@ function calculatePricingWithConfig(
     railwaySurcharge;
 
   const minimumFare = vehicleConfig.minimumFare;
-  const transportationTotal =
-    minimumFare > 0
-      ? Math.max(sanitizeAmount(rawTransportationTotal), minimumFare)
-      : sanitizeAmount(rawTransportationTotal);
+
+  let transportationTotal= 0;
+
+  if(care2homeServiceType ==="care2homeCompanion"){
+    transportationTotal= 0;
+  }else if(care2homeServiceType ==="care2homeCompanionWithCare2homecar"){
+    const rawTransportationTotalWithCare2homeCar=rawTransportationTotal+vehicleConfig.care2homeCarFee
+    transportationTotal = sanitizeAmount(rawTransportationTotalWithCare2homeCar);
+  }else{
+    transportationTotal = sanitizeAmount(rawTransportationTotal);
+  }
+ 
 
   const careCompanionFee = sanitizeAmount(config.careCompanionFee);
 
@@ -193,6 +203,7 @@ function calculatePricingWithConfig(
   const careCompanionTotalSanitizedTravelCharge = sanitizeAmount(careCompanionTotalTravelCharge);
   const care2homePlatformFeeFinal=sanitizeAmount(config.care2homePlatformFee);
   const sanitizedRailwaySurcharge = sanitizeAmount(railwaySurcharge);
+
   const totalPrice =
     transportationTotal + careCompanionFee + careCompanionTotalSanitizedTravelCharge+care2homePlatformFeeFinal;
 
@@ -220,7 +231,8 @@ function calculatePricingWithConfig(
     careCompanionTravelCharge: careCompanionTotalSanitizedTravelCharge,
     railwaySurcharge: sanitizedRailwaySurcharge,
     totalPrice,
-    care2homePlatformFee:care2homePlatformFeeFinal
+    care2homePlatformFee:care2homePlatformFeeFinal,
+    care2homeServiceType:care2homeServiceType
   };
 }
 

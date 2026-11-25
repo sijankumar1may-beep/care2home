@@ -6,6 +6,7 @@ import {
   getVehicleLabel,
 } from "@/lib/pricing";
 import {
+  Care2homeServiceType,
   getCabTypeLabel,
   isValidCabType,
   type CabType,
@@ -30,6 +31,7 @@ export type JourneyPricingHandoff = {
   discountAmount: number;
   origin: string;
   destination: string;
+  care2homeServiceType:Care2homeServiceType
 };
 
 export function saveJourneyPricingToSession(
@@ -106,6 +108,7 @@ export function loadJourneyPricingHandoff(): JourneyPricingHandoff | null {
           : 0,
       origin: parsed.origin.trim(),
       destination: parsed.destination.trim(),
+      care2homeServiceType: parsed?.care2homeServiceType?.trim() as Care2homeServiceType
     };
   } catch {
     return null;
@@ -121,6 +124,7 @@ export function resolveJourneyPricingFromHandoff(
     ...(handoff.cabType ? { cabType: handoff.cabType } : {}),
     originAddress: handoff.origin,
     destinationAddress: handoff.destination,
+    care2homeServiceType:handoff.care2homeServiceType
   });
 
   if (!pricing) return null;
@@ -183,6 +187,8 @@ export function toBookingPricingSnapshot(
     careCompanionTravelCharge: pricing.careCompanionTravelCharge,
     railwaySurcharge: pricing.railwaySurcharge,
     totalPrice: pricing.totalPrice,
+    care2homePlateformFee:pricing.care2homePlatformFee,
+    care2homeServiceType:pricing.care2homeServiceType
   };
 }
 
@@ -202,11 +208,13 @@ export function buildWhatsAppMessage(
 
   const pricingSection = pricing
     ? `
-💰 *Journey Price:* ${formatIndianCurrencyRange(pricing.discountedTotalPriceRange.min, pricing.discountedTotalPriceRange.max)} (${formatIndianCurrency(pricing.discountAmount)} first-time discount applied)
-   Estimated before discount: ${formatIndianCurrencyRange(pricing.totalPriceRange.min, pricing.totalPriceRange.max)}
-   ${getVehicleLabel(pricing.vehicleType, pricing.cabType)}: ${formatIndianCurrencyRange(pricing.transportationFeeRange.min, pricing.transportationFeeRange.max)}
-   Care Companion: ${formatIndianCurrencyRange(pricing.careCompanionFeeRange.min, pricing.careCompanionFeeRange.max)}
-   Care Companion Travel: ${formatIndianCurrencyRange(pricing.careCompanionTravelChargeRange.min, pricing.careCompanionTravelChargeRange.max)}
+💰 *Journey Price:* ${formatIndianCurrencyRange(0, pricing.discountedTotalPriceRange.max)} (${formatIndianCurrency(pricing.discountAmount)} first-time discount applied)
+   Estimated before discount: ${formatIndianCurrencyRange(0, pricing.totalPriceRange.max)}
+   ${getVehicleLabel(pricing.vehicleType, pricing.cabType)}: ${formatIndianCurrencyRange(0, pricing.transportationFeeRange.max)}
+   Care Companion: ${formatIndianCurrencyRange(0, pricing.careCompanionFeeRange.max)}
+   Care Companion Travel: ${formatIndianCurrencyRange(0, pricing.careCompanionTravelChargeRange.max)}
+   Care2home Platform Fee: ${formatIndianCurrencyRange(0, pricing.care2homePlateformFee)}
+   Care2home Service Type: ${pricing.care2homeServiceType}
 📏 *Distance:* ${formatDistanceKm(pricing.distanceKm)} km
 🚗 *Vehicle:* ${vehicleLine}
 `

@@ -1,5 +1,5 @@
 import type { VehicleType } from "@/lib/pricing-config";
-import type { CabType } from "@/lib/pricing-config";
+import type { CabType,Care2homeServiceType } from "@/lib/pricing-config";
 
 export type LocationCategory = "airport" | "railway" | "home" | "other";
 
@@ -44,6 +44,7 @@ export type JourneyPricingResult = {
   discountAmount: number;
   discountedTotalPriceRange: PriceRange;
   care2homePlatformFee:number;
+  care2homeServiceType:Care2homeServiceType;
 };
 
 export type BookingStatus = "pending" | "confirmed" | "completed" | "cancelled";
@@ -80,6 +81,8 @@ export type BookingPricingSnapshot = {
   careCompanionTravelCharge: number;
   railwaySurcharge: number;
   totalPrice: number;
+  care2homePlateformFee:number;
+  care2homeServiceType:Care2homeServiceType
 };
 
 /** Full booking payload saved to Firestore and mirrored in the WhatsApp message */

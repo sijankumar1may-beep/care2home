@@ -1,4 +1,5 @@
 export type VehicleType = "car" | "auto";
+export type Care2homeServiceType = "care2homeCompanion" | "care2homeCompanionWithCare2homecar"|"care2homeCompanionWithAppBasedCar";
 export type SeriveType = "careCompanionOnly" | "careCompanionWithCab";
 
 export type CabType = "4_seater" | "7_seater" | "11_seater";
@@ -12,6 +13,7 @@ export type VehiclePricingConfig = {
   perKmRate: number;
   minimumFare: number;
   label: string;
+  care2homeCarFee:number
 };
 
 export type AirportSurchargeRules = {
@@ -68,18 +70,21 @@ export const pricingConfig: PricingConfig = {
       perKmRate: 18,
       minimumFare: 0,
       label: "Car Service",
+      care2homeCarFee:600
     },
     "7_seater": {
       baseFare: 201,
       perKmRate: 25,
       minimumFare: 0,
       label: "Car Service",
+      care2homeCarFee:900
     },
     "11_seater": {
       baseFare: 251,
       perKmRate: 32,
       minimumFare: 0,
       label: "Car Service",
+      care2homeCarFee:1200
     },
   },
   auto: {
@@ -87,6 +92,7 @@ export const pricingConfig: PricingConfig = {
     perKmRate: 15,
     minimumFare: 0,
     label: "Auto Service",
+    care2homeCarFee:400
   },
   careCompanionFee: 500,
   careCompanionBaseTravelCharge: 130,
@@ -102,7 +108,7 @@ export const pricingConfig: PricingConfig = {
     applyWhenOriginIsRailway: true,
     applyWhenDestinationIsRailway: true,
   },
-  care2homePlatformFee:100
+  care2homePlatformFee:100,
 };
 
 /**
@@ -116,18 +122,21 @@ export const pricingRangeConfig: PricingConfig = {
       perKmRate: 28,
       minimumFare: 0,
       label: "Car Service",
+      care2homeCarFee:600
     },
     "7_seater": {
       baseFare: 401,
       perKmRate: 42,
       minimumFare: 0,
       label: "Car Service",
+      care2homeCarFee:900
     },
     "11_seater": {
       baseFare: 460,
       perKmRate: 52,
       minimumFare: 0,
       label: "Car Service",
+      care2homeCarFee:1200
     },
   },
   auto: {
@@ -135,6 +144,7 @@ export const pricingRangeConfig: PricingConfig = {
     perKmRate: 30,
     minimumFare: 0,
     label: "Auto Service",
+    care2homeCarFee:400
   },
   careCompanionFee: 550,
   careCompanionBaseTravelCharge: 170,
@@ -150,5 +160,5 @@ export const pricingRangeConfig: PricingConfig = {
     applyWhenOriginIsRailway: true,
     applyWhenDestinationIsRailway: true,
   },
-  care2homePlatformFee:110
+  care2homePlatformFee:110,
 };
