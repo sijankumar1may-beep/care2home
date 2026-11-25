@@ -81,7 +81,7 @@ export function loadJourneyPricingHandoff(): JourneyPricingHandoff | null {
   try {
     const raw = sessionStorage.getItem(JOURNEY_PRICING_HANDOFF_KEY);
     if (!raw) return null;
-
+    
     const parsed = JSON.parse(raw) as Partial<JourneyPricingHandoff>;
     if (
       typeof parsed.distanceKm !== "number" ||

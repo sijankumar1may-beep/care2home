@@ -567,7 +567,10 @@ export function JourneyPriceBreakdown({
           className="mt-6 inline-block w-full bg-gradient-to-r from-blue-600 to-blue-700 text-white hover:from-blue-700 hover:to-blue-800 hover:-translate-y-0.5 py-3.5 rounded-xl text-center font-bold transition-all duration-200 shadow-lg hover:shadow-xl active:scale-[0.99] animate-fade-in-up"
           style={{ animationDelay: "420ms" }}
           href={bookHref}
-          onClick={() => onCtaClick?.(effectivePricing)}
+          onClick={() => 
+          { 
+            onCtaClick?.(effectivePricing)}
+          }
         >
           {discountApplied ? "Book Now & Save — " : "Book Now — "}
           {formatIndianCurrencyRange(

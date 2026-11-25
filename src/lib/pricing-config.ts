@@ -48,7 +48,7 @@ const cabTypeLabels: Record<CabType, string> = {
 };
 
 export function isValidCabType(value: unknown): value is CabType {
-  return value === "5_seater" || value === "7_seater" || value === "11_seater";
+  return value === "4_seater" || value === "7_seater" || value === "11_seater";
 }
 
 export function getCabTypeLabel(cabType: CabType): string {
