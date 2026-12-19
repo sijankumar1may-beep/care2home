@@ -16,6 +16,11 @@ export type VehiclePricingConfig = {
   care2homeCarFee:number
 };
 
+export type ReceivingDateAndTime = {
+ ReceivingDate: string;
+ ReceivingTime: string;
+};
+
 export type AirportSurchargeRules = {
   applyWhenOriginIsAirport: boolean;
   applyWhenDestinationIsAirport: boolean;
@@ -38,6 +43,7 @@ export type PricingConfig = {
   careCompanionTravelChargePerKmInDayTime: number;
   careCompanionTravelChargePerKmInNightTime: number;
   care2homePlatformFee:number;
+  nightServiceFeePercentage:number;
 };
 
 /** First-time user flat discount (₹) — matches DiscountPopup offer */
@@ -108,7 +114,8 @@ export const pricingConfig: PricingConfig = {
     applyWhenOriginIsRailway: true,
     applyWhenDestinationIsRailway: true,
   },
-  care2homePlatformFee:100,
+  care2homePlatformFee:130,
+  nightServiceFeePercentage:20,
 };
 
 /**
@@ -146,7 +153,7 @@ export const pricingRangeConfig: PricingConfig = {
     label: "Auto Service",
     care2homeCarFee:400
   },
-  careCompanionFee: 550,
+  careCompanionFee: 650,
   careCompanionBaseTravelCharge: 170,
   careCompanionTravelChargePerKmInDayTime: 5,
   careCompanionTravelChargePerKmInNightTime: 10,
@@ -160,5 +167,6 @@ export const pricingRangeConfig: PricingConfig = {
     applyWhenOriginIsRailway: true,
     applyWhenDestinationIsRailway: true,
   },
-  care2homePlatformFee:110,
+  care2homePlatformFee:130,
+  nightServiceFeePercentage:20,
 };

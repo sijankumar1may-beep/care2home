@@ -8,7 +8,8 @@ import {
   type PricingConfig,
   type VehiclePricingConfig,
   type VehicleType,
-  type Care2homeServiceType
+  type Care2homeServiceType,
+  ReceivingDateAndTime
 } from "@/lib/pricing-config";
 import type { PriceRange } from "@/types/pricing";
 import {
@@ -99,6 +100,7 @@ type CalculateJourneyPricingInput = {
   originLocationType?: LocationCategory;
   destinationLocationType?: LocationCategory;
   care2homeServiceType:Care2homeServiceType
+  ReceivingDateAndTime: ReceivingDateAndTime
 };
 
 function resolveVehicleConfig(
@@ -206,7 +208,17 @@ function calculatePricingWithConfig(
 
   const totalPrice =
     transportationTotal + careCompanionFee + careCompanionTotalSanitizedTravelCharge+care2homePlatformFeeFinal;
+ 
+  let TotalServiceFeeAfterNightServiceFee = totalPrice;
+  let nightServiceFee = 0;
+  const receivingTimeValue = input.ReceivingDateAndTime.ReceivingTime;
 
+  if (receivingTimeValue >= "22:59" || receivingTimeValue < "08:31") {
+    nightServiceFee = sanitizeAmount(totalPrice * config.nightServiceFeePercentage / 100);
+    TotalServiceFeeAfterNightServiceFee = totalPrice + nightServiceFee;
+  }
+ 
+  
   return {
     distanceKm,
     vehicleType,
@@ -230,9 +242,10 @@ function calculatePricingWithConfig(
     careCompanionFee,
     careCompanionTravelCharge: careCompanionTotalSanitizedTravelCharge,
     railwaySurcharge: sanitizedRailwaySurcharge,
-    totalPrice,
     care2homePlatformFee:care2homePlatformFeeFinal,
-    care2homeServiceType:care2homeServiceType
+    care2homeServiceType:care2homeServiceType,
+    totalPrice:TotalServiceFeeAfterNightServiceFee,
+    nightServiceFee
   };
 }
 
@@ -249,7 +262,7 @@ export function calculateJourneyPricing(
   }
 
   return {
-    ...basePricing,
+    ...maxPricing,
     transportationFeeRange: {
       min: basePricing.transportationFee,
       max: maxPricing.transportationFee,

@@ -19,6 +19,7 @@ import {
   Star
 } from "lucide-react";
 import { AddressAutocomplete } from "@/components/AddressAutocomplete";
+import { DatePicker, TimePicker, isPastDateTime } from "@/components/DateTimePickers";
 import { JourneyPriceBreakdown } from "@/components/JourneyPriceBreakdown";
 import {
   CAB_TYPES,
@@ -27,7 +28,8 @@ import {
   getCabTypeLabel,
   type CabType,
   type VehicleType,
-  type Care2homeServiceType
+  type Care2homeServiceType,
+  type ReceivingDateAndTime
 } from "@/lib/pricing-config";
 import { calculateJourneyPricing, formatIndianCurrency } from "@/lib/pricing";
 import { saveJourneyPricingHandoff } from "@/lib/booking";
@@ -122,10 +124,15 @@ export default function PricingModel() {
   const [isCalculating, setIsCalculating] = useState(false);
   const [isLoadingOrigin, setIsLoadingOrigin] = useState(false);
   const [distanceError, setDistanceError] = useState("");
+  const [pickupDate, setPickupDate] = useState("");
+  const [pickupTime, setPickupTime] = useState("");
 
   useEffect(() => {
-
-  }, [originPlaceTypes, destinationPlaceTypes]);
+    if (pickupDate && pickupTime && isPastDateTime(pickupDate, pickupTime)) {
+      setPickupTime("");
+    }
+    
+  }, [pickupDate, pickupTime]);
   const buildRouteKey = (origin: string, destination: string) =>
     `${origin.trim()}→${destination.trim()}`;
 
@@ -133,7 +140,9 @@ export default function PricingModel() {
     km: number,
     nextVehicleType: VehicleType = vehicleType,
     nextCabType: CabType = cabType,
-    care2homeServiceType: Care2homeServiceType = care2homeSelectedServiceType
+    care2homeServiceType: Care2homeServiceType = care2homeSelectedServiceType,
+    pickupDateValue: string= pickupDate,
+    pickupTimeValue: string=pickupTime,
   ) => {
     const result = calculateJourneyPricing({
       distanceKm: km,
@@ -143,7 +152,11 @@ export default function PricingModel() {
       destinationAddress: destinationAddress.trim(),
       originPlaceTypes,
       destinationPlaceTypes,
-      care2homeServiceType
+      care2homeServiceType,
+      ReceivingDateAndTime: {
+        ReceivingDate: pickupDateValue,
+        ReceivingTime: pickupTimeValue,
+      },
     });
 
     if (!result) {
@@ -232,6 +245,14 @@ export default function PricingModel() {
     }
     if (!destination) {
       setDistanceError("Please enter a destination address");
+      return;
+    }
+    if (!pickupDate) {
+      setDistanceError("Please select a pickup date");
+      return;
+    }
+    if (!pickupTime) {
+      setDistanceError("Please select a pickup time");
       return;
     }
 
@@ -402,7 +423,29 @@ export default function PricingModel() {
                   addressPlaceholder="e.g. Sector 62, Noida, Uttar Pradesh"
                 />
               </div>
-
+              <div>
+                <label className="block text-sm font-semibold text-gray-800 mb-3">
+                  Receiving Date & Time
+                </label>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <DatePicker
+                    label="Receiving Date"
+                    value={pickupDate}
+                    onChange={(date) => setPickupDate(date)}
+                  />
+                  <TimePicker
+                    label="Receiving Time"
+                    value={pickupTime}
+                    date={pickupDate}
+                    onChange={(time) => setPickupTime(time)}
+                  />
+                </div>
+                {(pickupTime >= "22:59" || pickupTime < "08:31") && (
+                  <p className="mt-2 text-sm text-amber-800">
+                    A Night service fee applies when the receiving time falls between 11:00 PM and 8:30 AM IST..
+                  </p>
+                )}
+              </div>
               <div>
                 <label className="block text-sm font-semibold text-gray-800 mb-3">
                   Select Care2Home Service Type
@@ -427,7 +470,7 @@ export default function PricingModel() {
                           }
 
                           if (distanceKm !== null) {
-                            priceFromDistance(distanceKm, undefined, undefined, option.type);
+                            priceFromDistance(distanceKm, undefined, undefined, option.type, pickupDate, pickupTime);
                           } else {
                             setPricing(null);
                           }
@@ -582,6 +625,7 @@ export default function PricingModel() {
                   pricing={pricing}
                   showCta
                   bookHref="/book-service"
+                  showDiscountControls={(pickupTime>"10:00" && pickupTime<"19:00")}
                   onCtaClick={(effectivePricing) => {
                     saveJourneyPricingHandoff({
                       distanceKm: effectivePricing.distanceKm,
@@ -592,7 +636,10 @@ export default function PricingModel() {
                       discountAmount: effectivePricing.discountAmount,
                       origin: originAddress.trim(),
                       destination: destinationAddress.trim(),
-                      care2homeServiceType: effectivePricing.care2homeServiceType
+                      care2homeServiceType: effectivePricing.care2homeServiceType,
+                      pickupDate:pickupDate,
+                      pickupTime:pickupTime
+                
                     });
                   }}
                 />

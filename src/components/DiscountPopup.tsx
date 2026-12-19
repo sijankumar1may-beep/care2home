@@ -96,7 +96,15 @@ export default function DiscountPopup() {
               on your first booking. Safe travel for your parents, peace of mind
               for you.
             </p>
-
+            <div className="bg-gray-100 p-4 rounded-lg mt-4 mb-4">
+              <h5 className="text-sm font-bold text-gray-900 mb-2">TERMS & CONDITIONS</h5>
+            <p
+              className="text-xs text-gray-500 mt-4 animate-fade-in-up"
+              style={{ animationDelay: "400ms" }}
+            >
+            Valid for first-time customers only. Both pickup and drop-off must be scheduled between 10 AM and 7 PM IST. Other terms and conditions apply.
+            </p>
+            </div>
             <div
               className="flex flex-col sm:flex-row gap-3 justify-center animate-fade-in-up"
               style={{ animationDelay: "320ms" }}
@@ -119,12 +127,7 @@ export default function DiscountPopup() {
               </a>
             </div>
 
-            <p
-              className="text-xs text-gray-500 mt-4 animate-fade-in-up"
-              style={{ animationDelay: "400ms" }}
-            >
-              * Valid for first-time users only. Terms & conditions apply.
-            </p>
+            
           </div>
         </div>
       </div>

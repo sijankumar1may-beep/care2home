@@ -45,6 +45,7 @@ export type JourneyPricingResult = {
   discountedTotalPriceRange: PriceRange;
   care2homePlatformFee:number;
   care2homeServiceType:Care2homeServiceType;
+  nightServiceFee:number;
 };
 
 export type BookingStatus = "pending" | "confirmed" | "completed" | "cancelled";
@@ -60,6 +61,8 @@ export type BookingJourney = {
   destination: string | null;
   source: string | null;
   luggageCount: number;
+  pickupDate:string,
+  pickupTime:string,
 };
 
 /** Snapshot of journey pricing stored with each booking */
@@ -82,7 +85,8 @@ export type BookingPricingSnapshot = {
   railwaySurcharge: number;
   totalPrice: number;
   care2homePlateformFee:number;
-  care2homeServiceType:Care2homeServiceType
+  care2homeServiceType:Care2homeServiceType,
+  nightServiceFee:number
 };
 
 /** Full booking payload saved to Firestore and mirrored in the WhatsApp message */

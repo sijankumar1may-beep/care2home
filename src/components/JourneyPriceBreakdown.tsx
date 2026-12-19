@@ -225,7 +225,6 @@ export function JourneyPriceBreakdown({
 
   const entranceKey = `${pricing.distanceKm}-${pricing.vehicleType}-${pricing.cabType ?? "auto"}-${pricing.totalPrice}`;
 
-
   useEffect(() => {
     setDiscountApplied(initialDiscountApplied);
   }, [
@@ -353,9 +352,9 @@ export function JourneyPriceBreakdown({
                   <User className="w-5 h-5 text-green-600" />
                 </div>
                 <div>
-                  <p className="font-semibold text-gray-900">Care Companion</p>
+                  <p className="font-semibold text-gray-900">Care Companion Service</p>
                   <p className="text-sm text-gray-600 mt-0.5">
-                    Dedicated assistance throughout the journey
+                  Dedicated personal assistance and luggage handling throughout the journey.
                   </p>
                 </div>
               </div>
@@ -377,10 +376,10 @@ export function JourneyPriceBreakdown({
                 </div>
                 <div>
                   <p className="font-semibold text-gray-900">
-                    Care Companion Travel Charge
+                    Care Companion Travel Cost
                   </p>
                   <p className="text-sm text-gray-600 mt-0.5">
-                    Companion commute to pickup / from drop location
+                  Care Companion's commute to reach the pickup location and applicable return travel.
                   </p>
                 </div>
               </div>
@@ -401,10 +400,10 @@ export function JourneyPriceBreakdown({
                 </div>
                 <div>
                   <p className="font-semibold text-gray-900">
-                    Platform Fee
+                  Care2Home Service & Coordination Fee
                   </p>
                   <p className="text-sm text-gray-600 mt-0.5">
-                    Platform/service infrastructure
+                  Booking management, journey coordination and customer support.
                   </p>
                 </div>
               </div>
@@ -415,6 +414,30 @@ export function JourneyPriceBreakdown({
                 )}
               </p>
             </div>
+            { pricing.nightServiceFee >0 && <div
+              className="flex items-start justify-between gap-4 animate-fade-in-up"
+              style={{ animationDelay: "240ms" }}
+            >
+             <div className="flex items-start gap-3 min-w-0">
+                <div className="w-9 h-9 rounded-lg bg-amber-100 flex items-center justify-center shrink-0 transition-transform duration-300 hover:scale-110">
+                  <ReceiptIndianRupeeIcon className="w-5 h-5 text-amber-600" />
+                </div>
+                <div>
+                  <p className="font-semibold text-gray-900">
+                 Night Service Fee
+                  </p>
+                  <p className="text-sm text-gray-600 mt-0.5">
+                  Additional charge applicable for night and early-morning services.
+                  </p>
+                </div>
+              </div>
+              <p className="font-semibold text-gray-900 shrink-0">
+                {formatIndianCurrencyRange(
+                  0,
+                  pricing.nightServiceFee,
+                )}
+              </p>
+            </div>}
             {pricing.care2homeServiceType == "care2homeCompanion" && <div className="mt-5 rounded-xl border border-blue-200 bg-blue-50 p-4">
               <div className="flex items-start gap-3">
                 <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue-100 text-blue-600">
@@ -534,7 +557,7 @@ export function JourneyPriceBreakdown({
               </p>
               <div className="text-xs font-medium text-gray-900">
                 <p className="mb-2"><Moon className="w-4 h-4 text-amber-600 inline" /> Night Service Fee - 20% of the total fare</p>
-                <p> An additional night service fee of 20% of the total service fare applies if your pickup or drop-off time falls between 12:00 AM and 7:00 AM.
+                <p> An additional night service fee applies if your pickup or drop-off time falls between 11:00 PM and 8:30 AM.
                   The applicable night fee will be added to your final service amount and confirmed by our team before payment.</p>
               </div>
             </div>

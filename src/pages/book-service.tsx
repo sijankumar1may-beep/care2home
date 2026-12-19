@@ -103,6 +103,8 @@ export default function BookService() {
     null
   );
   const [journeySource, setJourneySource] = useState<string | null>(null);
+  const [pickupDate, setpickupDate] = useState("");
+  const [pickupTime, setpickupTime] = useState("");
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const [formData, setFormData] = useState({
@@ -121,6 +123,8 @@ export default function BookService() {
     }));
     setJourneyOrigin(handoff.origin);
     setJourneyDestination(handoff.destination);
+    setpickupDate(handoff?.pickupDate);
+    setpickupTime(handoff?.pickupTime);
     setJourneySource("pricing");
 
     const resolved = resolveJourneyPricingFromHandoff(handoff);
@@ -313,6 +317,8 @@ export default function BookService() {
         destination: journeyDestination,
         source: journeySource,
         luggageCount,
+        pickupDate:pickupDate,
+        pickupTime:pickupTime
       };
 
       const booking = buildBookingRecord({
@@ -333,6 +339,8 @@ export default function BookService() {
       setJourneyDestination(null);
       setJourneySource(null);
       setIsSuccess(true);
+      setpickupDate("");
+      setpickupTime("");
 
       setFormData({
         address: "",

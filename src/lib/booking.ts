@@ -31,7 +31,9 @@ export type JourneyPricingHandoff = {
   discountAmount: number;
   origin: string;
   destination: string;
-  care2homeServiceType:Care2homeServiceType
+  care2homeServiceType:Care2homeServiceType,
+  pickupDate:string,
+  pickupTime:string
 };
 
 export function saveJourneyPricingToSession(
@@ -93,7 +95,9 @@ export function loadJourneyPricingHandoff(): JourneyPricingHandoff | null {
       typeof parsed.origin !== "string" ||
       !parsed.origin.trim() ||
       typeof parsed.destination !== "string" ||
-      !parsed.destination.trim()
+      !parsed.destination.trim() ||
+      !parsed?.pickupDate?.trim() ||typeof parsed?.pickupDate !== "string" ||
+      !parsed?.pickupTime?.trim() || typeof parsed?.pickupTime !== "string"
     ) {
       return null;
     }
@@ -108,7 +112,9 @@ export function loadJourneyPricingHandoff(): JourneyPricingHandoff | null {
           : 0,
       origin: parsed.origin.trim(),
       destination: parsed.destination.trim(),
-      care2homeServiceType: parsed?.care2homeServiceType?.trim() as Care2homeServiceType
+      care2homeServiceType: parsed?.care2homeServiceType?.trim() as Care2homeServiceType,
+      pickupDate:parsed?.pickupDate.trim(),
+      pickupTime:parsed?.pickupTime.trim(),
     };
   } catch {
     return null;
@@ -118,13 +124,19 @@ export function loadJourneyPricingHandoff(): JourneyPricingHandoff | null {
 export function resolveJourneyPricingFromHandoff(
   handoff: JourneyPricingHandoff
 ): JourneyPricingResult | null {
+
+  const ReceivingDateAndTime={
+    ReceivingDate:handoff.pickupDate,
+    ReceivingTime:handoff.pickupTime
+  }
   const pricing = calculateJourneyPricing({
     distanceKm: handoff.distanceKm,
     vehicleType: handoff.vehicleType,
     ...(handoff.cabType ? { cabType: handoff.cabType } : {}),
     originAddress: handoff.origin,
     destinationAddress: handoff.destination,
-    care2homeServiceType:handoff.care2homeServiceType
+    care2homeServiceType:handoff.care2homeServiceType,
+    ReceivingDateAndTime
   });
 
   if (!pricing) return null;
@@ -188,7 +200,8 @@ export function toBookingPricingSnapshot(
     railwaySurcharge: pricing.railwaySurcharge,
     totalPrice: pricing.totalPrice,
     care2homePlateformFee:pricing.care2homePlatformFee,
-    care2homeServiceType:pricing.care2homeServiceType
+    care2homeServiceType:pricing.care2homeServiceType,
+    nightServiceFee:pricing.nightServiceFee,
   };
 }
 
@@ -238,6 +251,8 @@ ${contact.address}
 📞 *Phone Number:* ${contact.phone}
 
 📧 *Email:* ${contact.email || "Not provided"}
+  *PickuptTime: * ${journey?.pickupTime}
+   *PickuptTime: * ${journey?.pickupDate}
 
 ---
 *Thank you for choosing Care2Home!*
